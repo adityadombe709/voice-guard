@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "httpx"]
+dev = ["pytest", "httpx", "requests", "sounddevice"]
 
 [tool.setuptools.packages.find]
 include = ["vsguard*"]
