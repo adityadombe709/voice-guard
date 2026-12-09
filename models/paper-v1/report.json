@@ -1,0 +1,25 @@
+{
+ "model_version": "paper-v1",
+ "mode": "paper",
+ "feature": "xlsr_L6",
+ "weight_decay": 0.01,
+ "tau": 0.7941,
+ "lam": 0.1,
+ "val_stream_window_error": {
+  "0.1": 0.005977867834677364,
+  "0.2": 0.006377748358590799,
+  "0.3": 0.00715122125612731,
+  "0.4": 0.007815968855479704,
+  "0.5": 0.008397340093234854,
+  "0.6": 0.00886232964685074,
+  "0.7": 0.009245470323495038,
+  "0.8": 0.009684960663820455,
+  "1.0": 0.01057894160415215
+ },
+ "fleurs_test_eer": 0.362,
+ "fleurs_test_fpr": 2.2,
+ "fleurs_test_acc": 99.06,
+ "fleurs_test_windows": 17497,
+ "librispeech_specificity": 73.84,
+ "librispeech_clone_recall": 100.0
+}
