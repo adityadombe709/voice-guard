@@ -1,0 +1,10 @@
+pyproject.toml
+tests/test_bundle.py
+tests/test_settings.py
+vsguard/__init__.py
+vsguard.egg-info/PKG-INFO
+vsguard.egg-info/SOURCES.txt
+vsguard.egg-info/dependency_links.txt
+vsguard.egg-info/requires.txt
+vsguard.egg-info/top_level.txt
+vsguard/engine/__init__.py
