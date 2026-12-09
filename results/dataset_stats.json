@@ -1,0 +1,204 @@
+{
+ "stats": {
+  "libridev|en|real|human": {
+   "clips": 400,
+   "hours": 0.787,
+   "speakers": 40
+  },
+  "libri|en|fake|xtts": {
+   "clips": 240,
+   "hours": 0.499,
+   "speakers": 40
+  },
+  "libri|en|real|human": {
+   "clips": 796,
+   "hours": 1.64,
+   "speakers": 40
+  },
+  "test|en|fake|edge": {
+   "clips": 165,
+   "hours": 0.375,
+   "speakers": 0
+  },
+  "test|en|fake|gtts": {
+   "clips": 150,
+   "hours": 0.413,
+   "speakers": 0
+  },
+  "test|en|fake|mms": {
+   "clips": 117,
+   "hours": 0.26,
+   "speakers": 0
+  },
+  "test|en|fake|xtts": {
+   "clips": 118,
+   "hours": 0.304,
+   "speakers": 0
+  },
+  "test|en|real|human": {
+   "clips": 400,
+   "hours": 1.012,
+   "speakers": 0
+  },
+  "test|hi|fake|edge": {
+   "clips": 125,
+   "hours": 0.348,
+   "speakers": 0
+  },
+  "test|hi|fake|gtts": {
+   "clips": 150,
+   "hours": 0.414,
+   "speakers": 0
+  },
+  "test|hi|fake|mms": {
+   "clips": 103,
+   "hours": 0.249,
+   "speakers": 0
+  },
+  "test|hi|fake|xtts": {
+   "clips": 97,
+   "hours": 0.249,
+   "speakers": 0
+  },
+  "test|hi|real|human": {
+   "clips": 337,
+   "hours": 0.925,
+   "speakers": 0
+  },
+  "test|mr|fake|edge": {
+   "clips": 206,
+   "hours": 0.551,
+   "speakers": 0
+  },
+  "test|mr|fake|gtts": {
+   "clips": 150,
+   "hours": 0.439,
+   "speakers": 0
+  },
+  "test|mr|fake|mms": {
+   "clips": 194,
+   "hours": 0.505,
+   "speakers": 0
+  },
+  "test|mr|real|human": {
+   "clips": 400,
+   "hours": 1.202,
+   "speakers": 0
+  },
+  "train|en|fake|edge": {
+   "clips": 311,
+   "hours": 0.696,
+   "speakers": 0
+  },
+  "train|en|fake|mms": {
+   "clips": 170,
+   "hours": 0.354,
+   "speakers": 0
+  },
+  "train|en|fake|xtts": {
+   "clips": 219,
+   "hours": 0.543,
+   "speakers": 0
+  },
+  "train|en|real|human": {
+   "clips": 700,
+   "hours": 1.853,
+   "speakers": 0
+  },
+  "train|hi|fake|edge": {
+   "clips": 284,
+   "hours": 0.78,
+   "speakers": 0
+  },
+  "train|hi|fake|mms": {
+   "clips": 207,
+   "hours": 0.484,
+   "speakers": 0
+  },
+  "train|hi|fake|xtts": {
+   "clips": 165,
+   "hours": 0.427,
+   "speakers": 0
+  },
+  "train|hi|real|human": {
+   "clips": 700,
+   "hours": 1.926,
+   "speakers": 0
+  },
+  "train|mr|fake|edge": {
+   "clips": 375,
+   "hours": 0.992,
+   "speakers": 0
+  },
+  "train|mr|fake|mms": {
+   "clips": 325,
+   "hours": 0.805,
+   "speakers": 0
+  },
+  "train|mr|real|human": {
+   "clips": 700,
+   "hours": 2.099,
+   "speakers": 0
+  },
+  "val|en|fake|edge": {
+   "clips": 66,
+   "hours": 0.145,
+   "speakers": 0
+  },
+  "val|en|fake|mms": {
+   "clips": 40,
+   "hours": 0.08,
+   "speakers": 0
+  },
+  "val|en|fake|xtts": {
+   "clips": 54,
+   "hours": 0.15,
+   "speakers": 0
+  },
+  "val|en|real|human": {
+   "clips": 160,
+   "hours": 0.403,
+   "speakers": 0
+  },
+  "val|hi|fake|edge": {
+   "clips": 63,
+   "hours": 0.164,
+   "speakers": 0
+  },
+  "val|hi|fake|mms": {
+   "clips": 55,
+   "hours": 0.123,
+   "speakers": 0
+  },
+  "val|hi|fake|xtts": {
+   "clips": 40,
+   "hours": 0.099,
+   "speakers": 0
+  },
+  "val|hi|real|human": {
+   "clips": 160,
+   "hours": 0.419,
+   "speakers": 0
+  },
+  "val|mr|fake|edge": {
+   "clips": 85,
+   "hours": 0.232,
+   "speakers": 0
+  },
+  "val|mr|fake|mms": {
+   "clips": 75,
+   "hours": 0.185,
+   "speakers": 0
+  },
+  "val|mr|real|human": {
+   "clips": 160,
+   "hours": 0.461,
+   "speakers": 0
+  }
+ },
+ "missing": {
+  "test|hi|fake|xtts": 12,
+  "train|hi|fake|xtts": 44,
+  "val|hi|fake|xtts": 2
+ }
+}
