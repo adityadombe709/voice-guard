@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .api import calls, speakers, ws
 from .db import init_db
 from .engine.bundle import ModelBundle
-from .scenarios import load_scenarios
+from .scenarios import ensure_scenario_speakers, load_scenarios
 from .settings import REPO, Settings, load_settings
 
 
@@ -37,6 +37,7 @@ def create_app(settings: Settings | None = None, engine=None, session_kwargs: di
             st.engine.warmup()
         else:
             st.engine = engine
+        ensure_scenario_speakers(st.scenarios, settings.demo_audio, st.engine, st.db)
         yield
 
     app = FastAPI(title="Voice cloning fraud detection", lifespan=lifespan)

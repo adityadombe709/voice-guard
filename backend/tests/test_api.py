@@ -29,9 +29,15 @@ def app_client(tiny_bundle, tmp_path):
     demo = tmp_path / "demo_audio"
     demo.mkdir()
     sf.write(demo / "clone.wav", speech(3.0, seed=5), 16000)
+    for i in range(3):
+        sf.write(demo / f"enrol{i}.wav", speech(2.0, seed=10 + i), 16000)
     (demo / "scenarios.yaml").write_text(yaml.safe_dump({"scenarios": [
         {"id": "clone", "title": "Clone", "description": "d", "files": ["clone.wav"], "claimed_speaker": None,
-         "context": {"known_caller": False, "request": "money", "urgency": "high"}, "expect": "Critical"}]}))
+         "context": {"known_caller": False, "request": "money", "urgency": "high"}, "expect": "Critical",
+         "label": "attack"},
+        {"id": "genuine", "title": "Genuine", "description": "d", "files": ["clone.wav"], "claimed_speaker": "Demo",
+         "context": {"known_caller": True, "request": "info", "urgency": "low"}, "expect": "Moderate",
+         "label": "genuine", "enrol_files": ["enrol0.wav", "enrol1.wav", "enrol2.wav"]}]}))
     s = Settings(model_dir=tiny_bundle, database_url=f"sqlite:///{tmp_path / 't.db'}", device="cpu", demo_audio=demo)
     eng = FakeEngine([0.95] * 100)
     app = create_app(s, engine=eng, session_kwargs={"speech_fn": loud_is_speech, "prepare_fn": lambda w: w},
@@ -49,15 +55,16 @@ def test_health_reports_version(app_client):
     c, _ = app_client
     r = c.get("/api/health").json()
     assert r["status"] == "ok" and r["model_version"] == "test-v0" and r["report"]["fleurs_test_eer"] == 0.36
+    assert r["thresholds"] == [25, 50, 75] and r["beta"] == 10.0 and r["context"]["urgency_high"] == 0.3
 
 
 def test_enrol_and_list(app_client):
     c, _ = app_client
     r = enrol(c)
     assert r.status_code == 201 and r.json()["name"] == "Aditya"
-    assert [s["name"] for s in c.get("/api/speakers").json()] == ["Aditya"]
+    assert [s["name"] for s in c.get("/api/speakers").json()] == ["Aditya", "Demo"]
     assert c.delete(f"/api/speakers/{r.json()['id']}").status_code == 204
-    assert c.get("/api/speakers").json() == []
+    assert [s["name"] for s in c.get("/api/speakers").json()] == ["Demo"]
 
 
 def test_enrol_requires_three_clips(app_client):
@@ -122,7 +129,7 @@ def test_ws_disconnect_saves_call(app_client):
 
 def test_ws_scenario_streams_file(app_client):
     c, _ = app_client
-    assert [s["id"] for s in c.get("/api/scenarios").json()] == ["clone"]
+    assert [s["id"] for s in c.get("/api/scenarios").json()] == ["clone", "genuine"]
     with c.websocket_connect("/ws/call") as ws:
         ws.send_json({"type": "start", "source": "scenario", "scenario_id": "clone"})
         assert ws.receive_json()["type"] == "started"
@@ -133,3 +140,8 @@ def test_ws_scenario_streams_file(app_client):
             if m["type"] == "summary":
                 break
     assert sum(m["type"] == "hop" for m in msgs) == 3 and msgs[-1]["max_level"] == "Critical"
+
+
+def test_scenario_speakers_enrolled_at_startup(app_client):
+    c, _ = app_client
+    assert "Demo" in [s["name"] for s in c.get("/api/speakers").json()]

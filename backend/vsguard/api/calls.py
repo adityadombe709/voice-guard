@@ -19,7 +19,8 @@ def call_row(c: Call, names: dict) -> dict:
 def health(request: Request):
     st = request.app.state
     return {"status": "ok", "model_version": st.bundle.model_version, "device": st.settings.device,
-            "report": st.bundle.report}
+            "report": st.bundle.report, "thresholds": st.bundle.thresholds, "beta": st.bundle.beta,
+            "context": st.bundle.context, "weights": st.bundle.weights}
 
 
 @router.get("/scenarios")
