@@ -50,3 +50,16 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .pill { display: inline-block; padding: 1px 10px; border: 1.5px solid; border-radius: 999px; font-weight: 600; font-size: 13px; }
 .stack { display: flex; flex-direction: column; gap: 16px; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+th.num { text-align: right; }
+td a { color: var(--accent); }
+input:not([type]) { font: inherit; padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px; max-width: 360px; }
+.clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+.clip { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.clip audio { width: 100%; height: 32px; }
+.btn.upload { margin: 0; flex-direction: row; cursor: pointer; }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0; font-size: 14px; }
+.facts dt { color: var(--ink2); }
+.facts dd { margin: 0; }
+@media (max-width: 800px) { .clips { grid-template-columns: 1fr; } }
+main > p > a { color: var(--accent); text-decoration: none; }
