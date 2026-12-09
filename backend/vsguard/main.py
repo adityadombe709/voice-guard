@@ -37,6 +37,8 @@ def create_app(settings: Settings | None = None, engine=None, session_kwargs: di
             st.engine.warmup()
         else:
             st.engine = engine
+        from .engine.engine import LockedEngine
+        st.engine = LockedEngine(st.engine)
         ensure_scenario_speakers(st.scenarios, settings.demo_audio, st.engine, st.db)
         yield
 

@@ -44,3 +44,26 @@ describe("callReducer", () => {
     expect(s).toEqual(initialCallState);
   });
 });
+
+describe("error messages survive the socket closing", () => {
+  it("keeps a server error when the close event follows", () => {
+    let s = callReducer(initialCallState, { type: "connecting" });
+    s = callReducer(s, { type: "ws_closed", message: "claimed speaker is not enrolled" });
+    s = callReducer(s, { type: "ws_closed" });
+    expect(s.error).toBe("claimed speaker is not enrolled");
+  });
+
+  it("keeps a connection failure message when the close event follows", () => {
+    let s = callReducer(initialCallState, { type: "connecting" });
+    s = callReducer(s, { type: "ws_closed", message: "Could not connect to the analysis server." });
+    s = callReducer(s, { type: "ws_closed" });
+    expect(s.error).toBe("Could not connect to the analysis server.");
+  });
+
+  it("still reports an unexpected close during a live call", () => {
+    let s = callReducer(initialCallState, { type: "connecting" });
+    s = callReducer(s, { type: "started", call_id: 1, model_version: "v" });
+    s = callReducer(s, { type: "ws_closed" });
+    expect(s.error).toBe("Connection to the server closed.");
+  });
+});

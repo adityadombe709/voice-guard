@@ -49,8 +49,10 @@ export function callReducer(s: CallState, a: CallAction): CallState {
     case "mic_error":
       return { ...s, status: "idle", statusText: "Microphone unavailable", error: a.message };
     case "ws_closed":
-      return s.status === "ended" ? s
-        : { ...s, status: "idle", statusText: "Disconnected", error: a.message ?? "Connection to the server closed." };
+      if (s.status === "ended") return s;
+      // A close event follows an error message or a failed connect: keep the specific message already shown.
+      return { ...s, status: "idle", statusText: "Disconnected",
+        error: a.message ?? (s.status === "idle" && s.error ? s.error : "Connection to the server closed.") };
     case "reset":
       return initialCallState;
   }

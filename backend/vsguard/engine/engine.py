@@ -1,5 +1,6 @@
 """The scoring engine: windows -> calibrated synthetic probability, speaker embedding, prosody distance."""
 import sys
+import threading
 import time
 from dataclasses import dataclass
 
@@ -9,6 +10,28 @@ from .audio import preprocess_clip
 from .bundle import ModelBundle
 from .features import FeatureExtractor
 from .risk import mahalanobis
+
+
+class LockedEngine:
+    """Lets only one inference run at a time: torch on MPS is not thread-safe, and calls and enrolments share it."""
+
+    def __init__(self, engine):
+        self._engine, self._lock = engine, threading.Lock()
+
+    def score(self, windows):
+        with self._lock:
+            return self._engine.score(windows)
+
+    def embed_utterance(self, y):
+        with self._lock:
+            return self._engine.embed_utterance(y)
+
+    def warmup(self):
+        with self._lock:
+            return self._engine.warmup()
+
+    def __getattr__(self, name):
+        return getattr(self._engine, name)
 
 
 @dataclass

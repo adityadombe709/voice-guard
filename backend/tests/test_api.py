@@ -145,3 +145,45 @@ def test_ws_scenario_streams_file(app_client):
 def test_scenario_speakers_enrolled_at_startup(app_client):
     c, _ = app_client
     assert "Demo" in [s["name"] for s in c.get("/api/speakers").json()]
+
+
+class SlowEngine(FakeEngine):
+    """Records how many inference calls overlap in time."""
+
+    def __init__(self):
+        super().__init__([0.5] * 100)
+        import threading
+        self.active, self.max_active, self.guard = 0, 0, threading.Lock()
+
+    def _enter(self):
+        with self.guard:
+            self.active += 1
+            self.max_active = max(self.max_active, self.active)
+        time.sleep(0.05)
+        with self.guard:
+            self.active -= 1
+
+    def score(self, windows):
+        self._enter()
+        return super().score(windows)
+
+    def embed_utterance(self, y):
+        self._enter()
+        return super().embed_utterance(y)
+
+
+def test_app_never_runs_two_inferences_at_once(tiny_bundle, tmp_path):
+    """MPS models are not thread-safe: concurrent calls and enrolments must take turns on the engine."""
+    from concurrent.futures import ThreadPoolExecutor
+    demo = tmp_path / "demo_audio"
+    demo.mkdir()
+    s = Settings(model_dir=tiny_bundle, database_url=f"sqlite:///{tmp_path / 't.db'}", device="cpu", demo_audio=demo)
+    slow = SlowEngine()
+    app = create_app(s, engine=slow, realtime=False)
+    with TestClient(app):
+        eng = app.state.engine
+        w = [speech(2.0)] * 2
+        with ThreadPoolExecutor(6) as ex:
+            futs = [ex.submit(eng.score, w) for _ in range(4)] + [ex.submit(eng.embed_utterance, w[0]) for _ in range(2)]
+            [f.result() for f in futs]
+    assert slow.max_active == 1
