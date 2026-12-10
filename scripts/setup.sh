@@ -11,7 +11,7 @@ command -v npm >/dev/null || die "Node.js 22.12+ with npm not found"
 EXTRAS="dev"; [ "${1:-}" = "--research" ] && EXTRAS="dev,research"
 
 echo "== Python environment (.venv)"
-[ -x .venv/bin/python ] && .venv/bin/python -c "" 2>/dev/null || "$PYTHON" -m venv --clear .venv
+.venv/bin/pip --version >/dev/null 2>&1 || "$PYTHON" -m venv --clear .venv   # also rebuilds a venv moved from another folder
 .venv/bin/python -m pip install --upgrade pip
 .venv/bin/python -m pip install -e "backend[$EXTRAS]" -c constraints.txt
 
