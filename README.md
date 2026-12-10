@@ -150,3 +150,8 @@ delete `backend/vsguard.db` to clear all history. Clone voices only of people wh
 
 During development run `uvicorn --factory vsguard.main:create_app --port 8765` in `backend/` and `npm run dev` in
 `frontend/`. Design: `docs/superpowers/specs/2026-12-09-live-demo-system-design.md`.
+
+## License
+
+Code: MIT (`LICENSE`). The audio in `demo_audio/` keeps its source licences (LibriSpeech and FLEURS: CC BY 4.0), and
+the pretrained models and research corpora keep theirs.
