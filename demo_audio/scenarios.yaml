@@ -1,0 +1,69 @@
+# Built by scripts/build_scenarios.py with model paper-v1.
+# Enrolled demo speaker: LibriSpeech speaker 1221 (lowest genuine-call peak risk among 12 candidates).
+scenarios:
+- id: genuine-enrolled
+  title: Genuine enrolled caller
+  description: 'LibriSpeech speaker 1221 calls with an ordinary request. Expected:
+    stays Low or Moderate.'
+  files:
+  - genuine-enrolled_0.wav
+  - genuine-enrolled_1.wav
+  - genuine-enrolled_2.wav
+  claimed_speaker: LibriSpeech speaker 1221
+  context:
+    known_caller: true
+    request: info
+    urgency: low
+  expect: Moderate
+  label: genuine
+  enrol_files:
+  - enrol_1221_0.wav
+  - enrol_1221_1.wav
+  - enrol_1221_2.wav
+- id: genuine-urgent-money
+  title: Genuine caller asks for money
+  description: LibriSpeech speaker 1221 urgently asks for a money transfer. The context
+    engine should prompt secondary verification.
+  files:
+  - genuine-urgent-money_0.wav
+  - genuine-urgent-money_1.wav
+  - genuine-urgent-money_2.wav
+  claimed_speaker: LibriSpeech speaker 1221
+  context:
+    known_caller: true
+    request: money
+    urgency: high
+  expect: High
+  label: genuine
+  enrol_files:
+  - enrol_1221_0.wav
+  - enrol_1221_1.wav
+  - enrol_1221_2.wav
+- id: unknown-tts-otp
+  title: Unknown synthetic voice asks for an OTP
+  description: A neural TTS voice the detector never saw in training, from an unknown
+    number, asks for an OTP.
+  files:
+  - unknown-tts-otp_0.wav
+  - unknown-tts-otp_1.wav
+  - unknown-tts-otp_2.wav
+  claimed_speaker: null
+  context:
+    known_caller: false
+    request: otp
+    urgency: high
+  expect: Critical
+  label: attack
+- id: hindi-genuine
+  title: Genuine Hindi speaker
+  description: Genuine Hindi speech from an unknown number with an ordinary request.
+  files:
+  - hindi-genuine_0.wav
+  - hindi-genuine_1.wav
+  claimed_speaker: null
+  context:
+    known_caller: false
+    request: info
+    urgency: low
+  expect: Moderate
+  label: genuine

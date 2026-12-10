@@ -14,6 +14,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest", "httpx", "requests", "sounddevice"]
+# for research/, paper/ and the Kaggle pull scripts; XTTS (coqui-tts) is installed separately on Kaggle
+research = ["pandas", "scikit-learn", "scipy", "matplotlib", "pillow", "edge-tts", "gTTS", "kaggle"]
 
 [tool.setuptools.packages.find]
 include = ["vsguard*"]

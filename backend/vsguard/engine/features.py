@@ -4,21 +4,29 @@ import torch
 
 from .audio import SR
 
+ECAPA = "speechbrain/spkrec-ecapa-voxceleb"
+# Hugging Face snapshots the system was tested with, so a fresh clone downloads the same weights.
+REVISIONS = {
+    "facebook/wav2vec2-xls-r-300m": "1a640f32ac3e39899438a2931f9924c02f080a54",
+    ECAPA: "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+}
+
 
 class FeatureExtractor:
     def __init__(self, encoder: str, layer: int, device: str, ecapa_dir: str | None = None):
         from speechbrain.inference.speaker import EncoderClassifier
+        from speechbrain.utils.fetching import FetchConfig
         from transformers import AutoModel
 
         self.device, self.layer = device, layer
-        m = AutoModel.from_pretrained(encoder)
+        m = AutoModel.from_pretrained(encoder, revision=REVISIONS.get(encoder))
         m.encoder.layers = m.encoder.layers[:layer]
         # stable-layer-norm encoders (XLS-R) normalise the last kept layer; the research features did not
         if hasattr(m.encoder, "layer_norm") and getattr(m.config, "do_stable_layer_norm", False):
             m.encoder.layer_norm = torch.nn.Identity()
         self.ssl_model = m.to(device).eval()
-        self.ecapa_model = EncoderClassifier.from_hparams("speechbrain/spkrec-ecapa-voxceleb", savedir=ecapa_dir,
-                                                          run_opts={"device": device})
+        self.ecapa_model = EncoderClassifier.from_hparams(ECAPA, savedir=ecapa_dir, run_opts={"device": device},
+                                                          fetch_config=FetchConfig(revision=REVISIONS[ECAPA]))
 
     @torch.no_grad()
     def ssl(self, w: np.ndarray) -> np.ndarray:

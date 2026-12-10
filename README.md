@@ -32,19 +32,38 @@ export (`research/src/stage5_export.py`). Nothing is tuned by hand in the live s
 
 ## Setup (once, with internet)
 
-Needs Python 3.12, Node 20+ and about 3 GB of disk for the speech models. Apple Silicon uses the GPU (MPS);
+Needs Python 3.12, Node 22.12+ and about 3 GB of disk for the speech models. Apple Silicon uses the GPU (MPS);
 other machines fall back to the CPU.
 
 ```bash
-python3.12 -m venv .venv
-.venv/bin/pip install -e "backend[dev]"
-(cd frontend && npm ci)
-.venv/bin/python scripts/prefetch_models.py     # downloads XLS-R, ECAPA and Silero VAD into the cache
-.venv/bin/python scripts/build_scenarios.py     # copies the scenario audio into demo_audio/ (needs data/)
+git clone <this repo> && cd voice-guard
+scripts/setup.sh            # .venv with tested versions, dashboard packages, pretrained models
 ```
 
-`scripts/build_scenarios.py` needs the research audio in `data/`. Scenarios whose audio is missing are skipped; the
-cloned-voice clips are fetched from Kaggle with `scripts/pull_demo_audio.sh`.
+`scripts/setup.sh --research` also installs what `research/`, `paper/` and the `scripts/pull_*.sh` downloads need;
+the channel experiments also need `ffmpeg` on the PATH. The same steps by hand:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install -e "backend[dev]" -c constraints.txt   # tested versions
+(cd frontend && npm ci)
+.venv/bin/python scripts/prefetch_models.py     # downloads XLS-R, ECAPA (and checks Silero VAD)
+```
+
+### What is in the repository and what is downloaded
+
+| Part | Where it comes from |
+|---|---|
+| Trained detector (`models/paper-v1/`: head, calibration, fusion weights) | In the repository |
+| Demo scenario audio (`demo_audio/`, 4 MB) | In the repository |
+| XLS-R 300M (`facebook/wav2vec2-xls-r-300m`), ECAPA (`speechbrain/spkrec-ecapa-voxceleb`) | Hugging Face, by `prefetch_models.py`, pinned to the tested revisions (`backend/vsguard/engine/features.py`) |
+| Silero VAD | Bundled in the `silero-vad` pip package |
+| Research corpus (`data/`, about 6 GB), XTTS clones | Not in the repository: rebuilt by `research/` and the Kaggle scripts |
+
+`demo_audio/` holds the scenarios that ship with the repository: genuine LibriSpeech speech (speaker 1221, CC BY 4.0),
+genuine Hindi speech from FLEURS (CC BY 4.0), and Microsoft Edge neural TTS output (`edge-tts`). The *Cloned voice asks for money* and *Synthetic Marathi voice*
+scenarios need the research audio: with `data/` present, `scripts/pull_demo_audio.sh` fetches the XTTS clones from
+Kaggle and `scripts/build_scenarios.py` rebuilds `demo_audio/`.
 
 ## Run the demo
 
@@ -115,8 +134,9 @@ rejects clips with under 1 s of speech and says why. Enrolled voices are listed 
 
 ## Privacy
 
-Recordings, demo audio, the database and model caches stay on this laptop and are excluded from git
-(`recordings/`, `demo_audio/`, `backend/*.db`, `models/cache/`). Only 192-number voice embeddings are stored for
+Team recordings, the database and model caches stay on this laptop and are excluded from git
+(`recordings/`, `*.db`, `models/cache/`). `demo_audio/` is committed and holds only public-corpus and synthetic
+speech; do not rebuild it from teammates' recordings before pushing. Only 192-number voice embeddings are stored for
 enrolled speakers, not their audio, and only with the consent box ticked. Delete a speaker on the Enrol page;
 delete `backend/vsguard.db` to clear all history. Clone voices only of people who agreed to it.
 

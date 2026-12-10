@@ -3,7 +3,6 @@ data/
 .venv/
 .venv-xtts/
 recordings/
-demo_audio/
 models/cache/
 models/*/parity_audio/
 
@@ -15,14 +14,19 @@ research/kaggle/build/
 # build artefacts
 __pycache__/
 *.pyc
+*.egg-info/
+.pytest_cache/
 node_modules/
 .next/
-backend/*.db
+*.db
 .superpowers/
 
 # local tooling and OS files
 .env
+.env.*
 .DS_Store
 .agents/
 .cursor/
 .github/modernize/
+.agents/hooks.json
+.cursor/hooks.json
