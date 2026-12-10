@@ -34,7 +34,7 @@ cleanup() { trap - INT TERM EXIT; echo; echo "== stopping"; kill "${pids[@]}" 2>
 trap cleanup INT TERM EXIT
 
 echo "== starting analysis server on :$API_PORT (model $MODEL)"
-(cd backend && exec "$ROOT/.venv/bin/uvicorn" --factory vsguard.main:create_app --port "$API_PORT" --log-level warning) &
+(cd backend && exec "$PY" -m uvicorn --factory vsguard.main:create_app --port "$API_PORT" --log-level warning) &
 pids+=($!)
 for _ in $(seq 1 120); do
   curl -fs "localhost:$API_PORT/api/health" >/dev/null && break
